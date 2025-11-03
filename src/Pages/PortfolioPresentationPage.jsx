@@ -6,7 +6,7 @@ export default function PortfolioPresentationPage() {
   const navigate = useNavigate();
   const [openSlide, setOpenSlide] = useState(null);
 
-  // تصاویر بالا
+  // Top images (hero thumbnails)
   const images = [
     {
       src: "/portfolio-preview.png",
@@ -30,7 +30,7 @@ export default function PortfolioPresentationPage() {
     },
   ];
 
-  // محتوای modal برای هر اسلاید
+  // Modal content for each slide
   const slideDetails = {
     1: {
       title: "Slide 1 – Title & purpose",
@@ -44,8 +44,6 @@ Purpose:
 • To make my competencies visible for teachers and future employers.
 • To connect course assignments (literature review, peer-review, reflection) with the overall programme outcomes.
 • To start building the base for my future master thesis (VR / AI in learning / learning analytics).
-
-This slide answers: “What is this portfolio and why did I create it?”.
       `,
     },
     2: {
@@ -134,10 +132,7 @@ Reflection on the process:
 • Next steps:
   – Add thesis proposal section.
   – Add design artefacts from other courses (React/Vite, UX, VR prototype).
-  – Keep using portfolio as a “living tool” during the whole programme (as teachers said).
-
-Quote to show I followed the course instruction:
-“a multimedia portfolio is not expected to be a graphic designer’s dream, the emphasis should be on learning” (Hartnell-Young & Morris, 1999, p. 28).
+  – Keep using portfolio as a “living tool” during the whole programme.
       `,
     },
   };
@@ -156,14 +151,14 @@ Quote to show I followed the course instruction:
           Digital portfolio – presentation version
         </h1>
         <p className="text-gray-600 dark:text-gray-300 mb-8 max-w-3xl">
-          Short version for the PDA675 portfolio session (4–5 slides). Shows
-          what I collected, how I reflected, and how this connects to IT &
-          Learning, career goals, and my thesis plan.
+          Short version for the PDA675 portfolio session. Shows what I collected,
+          how I reflected, and how this connects to IT &amp; Learning, career goals,
+          and my thesis plan.
         </p>
 
         {/* -------- images / visual artefacts -------- */}
         <div className="space-y-4 mb-8">
-          {/* سه تا کارت بالا */}
+          {/* Three cards on top */}
           <div className="grid md:grid-cols-3 gap-4">
             {images.slice(0, 3).map((img) => (
               <figure
@@ -182,7 +177,7 @@ Quote to show I followed the course instruction:
             ))}
           </div>
 
-          {/* عکس چهارم بزرگ و در مرکز */}
+          {/* Fourth image centered and larger */}
           <figure className="rounded-2xl overflow-hidden border border-white/60 dark:border-white/10 bg-white/60 dark:bg-[#141414] shadow-md">
             <img
               src="/Vr3.png"
@@ -197,12 +192,8 @@ Quote to show I followed the course instruction:
 
         {/* ------- slides box ------- */}
         <div className="rounded-3xl bg-white/80 dark:bg-[#121212]/60 border border-white/50 dark:border-white/10 backdrop-blur-xl shadow-[0_12px_40px_-16px_rgba(130,124,99,0.35)] p-6 md:p-10 space-y-6">
-          <h2 className="text-lg font-semibold text-[#4a473b] dark:text-[#f1ecdb]">
-            5-slide structure
-          </h2>
-
           <div className="grid md:grid-cols-5 gap-4">
-            {/* slide cards */}
+            {/* Slide cards */}
             {[
               { id: 1, title: "Title & purpose" },
               { id: 2, title: "What is inside?" },
@@ -230,7 +221,7 @@ Quote to show I followed the course instruction:
 
           <p className="text-xs text-gray-500 dark:text-gray-400">
             “A multimedia portfolio is not expected to be a graphic designer’s
-            dream – the emphasis should be on learning.” (Hartnell-Young &
+            dream — the emphasis should be on learning.” (Hartnell-Young &amp;
             Morris, 1999, p. 28)
           </p>
         </div>
@@ -240,7 +231,7 @@ Quote to show I followed the course instruction:
       {openSlide && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center px-4">
           <div className="bg-white dark:bg-[#101010] max-w-3xl w-full max-h-[85vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-            {/* header */}
+            {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <h3 className="text-lg font-semibold text-[#4a473b] dark:text-[#f1ecdb]">
                 {slideDetails[openSlide].title}
@@ -248,15 +239,16 @@ Quote to show I followed the course instruction:
               <button
                 onClick={() => setOpenSlide(null)}
                 className="text-sm text-gray-500 hover:text-gray-800 dark:hover:text-white"
+                aria-label="Close modal"
               >
                 ✕
               </button>
             </div>
-            {/* body */}
+            {/* Body */}
             <div className="p-6 overflow-y-auto text-sm leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-line">
               {slideDetails[openSlide].text}
             </div>
-            {/* footer */}
+            {/* Footer */}
             <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700 flex justify-end">
               <button
                 onClick={() => setOpenSlide(null)}

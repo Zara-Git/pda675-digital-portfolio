@@ -47,7 +47,7 @@ const VRDesignFeaturesPage = () => {
         {/* Findings */}
         <h2 className="text-2xl font-semibold mt-8 mb-3 text-[#635d4a]">Findings / Results</h2>
         <p>
-          The findings from the five included studies were organized around two key VR design features — <strong>immersion</strong> and <strong>interactivity</strong> — and their influence on students’ conceptual understanding and engagement in secondary science education...
+          The findings from the five included studies were organized around two key VR design features — <strong>immersion</strong> and <strong>interactivity</strong>and their influence on students’ conceptual understanding and engagement in secondary science education...
         </p>
 
         {/* Summary */}

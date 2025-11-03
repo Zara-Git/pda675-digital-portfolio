@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function AcademicWorkPage() {
   const navigate = useNavigate();
   const [selectedItem, setSelectedItem] = useState(null);
 
-  // همه‌ی artefact ها
   const artefacts = [
     {
       id: "litreview",
@@ -22,7 +21,7 @@ PDA675 – Technology, Knowledge and Learning: An Introduction
 
 Introduction
 Virtual Reality (VR) has become an increasingly important technology in science education, providing students with interactive and immersive learning environments...
-(continue your long text here)
+
       `,
     },
     {
@@ -42,17 +41,18 @@ Peer-review notes – PDA675
     },
     {
       id: "reactvite",
-      title: "React / Vite portfolio",
+      title: "Digital Portfolio: Integrating Technology and Learning",
       subtitle: "Academic + professional web portfolio",
       short:
-        "Shows how I combined frontend/UI skills with learning-design content from IT & Learning.",
+        "Demonstrates how I combined modern web technologies with learning-design principles from IT & Learning.",
       content: `
-React / Vite portfolio
-- modern React/Vite app
-- academic content (literature review, learning journey)
-- beige/gold UI
-- GitHub + projects (Trust Checker, WebFlix, VR page)
-      `,
+Digital Portfolio: Integrating Technology and Learning
+For documenting my learning process, I built a web-based portfolio using React and Vite.
+It presents my artefacts (e.g., literature review, peer-review notes, and reflection log)
+in a transparent and easily accessible format.
+The main focus was to connect learning evidence with the course outcomes
+and to show how this work links to my future master’s thesis.
+  `,
     },
     {
       id: "thesisplan",
@@ -71,6 +71,13 @@ Planned Master Thesis Material
       `,
     },
   ];
+
+  // Close modal with Esc (تمیز و مینیمال)
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && setSelectedItem(null);
+    if (selectedItem) window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedItem]);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f6f4ee] via-white to-[#f8f7f2] dark:from-[#0f0f0f] dark:to-black pb-20">
@@ -106,7 +113,7 @@ Planned Master Thesis Material
               In line with Marinho, Fernandes and Pimentel (2021), the portfolio
               works as a mediating device between teaching, learning and
               assessment. Here I collect material, reflect on it, and link it to
-              my future thesis and career goals.
+              my thesis and long-term learning goals.
             </p>
           </section>
 
@@ -139,6 +146,7 @@ Planned Master Thesis Material
                 <button
                   key={item.id}
                   onClick={() => setSelectedItem(item)}
+                  aria-label={`Open ${item.title}`}
                   className="text-left rounded-2xl border border-[#e1dccf]/70 dark:border-[#2a2a2a] bg-white/40 dark:bg-black/20 p-4 hover:border-[#827C63] hover:shadow-md transition"
                 >
                   <h3 className="font-semibold text-[#827C63] mb-1 text-lg">
@@ -155,15 +163,15 @@ Planned Master Thesis Material
             </div>
           </section>
 
-          {/* 4. documentation log */}
+          {/* 4. portfolio entries */}
           <section className="space-y-4">
             <h2 className="text-xl md:text-2xl font-semibold text-[#4a473b] dark:text-[#f1ecdb]">
-              4. Portfolio entries (documentation log)
+              4. Portfolio entries
             </h2>
             <p className="text-[#2b2b2b] dark:text-[#e6e2d3] leading-relaxed">
               Below I document when and why I saved each artefact, and how it
               connects to PDA675, to the IT &amp; Learning programme, and to my
-              future thesis/career.
+              thesis.
             </p>
 
             <div className="overflow-hidden rounded-2xl border border-[#e1dccf]/70 dark:border-[#2a2a2a] bg-white/40 dark:bg-black/20">
@@ -171,8 +179,8 @@ Planned Master Thesis Material
               <div className="grid grid-cols-1 md:grid-cols-4 gap-2 px-4 py-3 text-sm font-semibold text-[#4a473b] dark:text-[#f1ecdb] bg-[#f6f4ee] dark:bg-[#1a1a1a]">
                 <span>Artefact</span>
                 <span>When / why saved</span>
-                <span>Relation to course/programme</span>
-                <span>Thesis / career link</span>
+                <span>Relation to course/programme outcomes</span>
+                <span>Thesis link</span>
               </div>
 
               {/* row 1 */}
@@ -183,13 +191,12 @@ Planned Master Thesis Material
                   and PRISMA 2020 flow.
                 </span>
                 <span>
-                  Shows I can review and synthesise research on IT &amp;
-                  learning in secondary science education; aligns with PDA675
-                  instructions.
+                  Demonstrates ability to review and synthesise research on IT &amp;
+                  learning; aligns with PDA675 outcomes.
                 </span>
                 <span>
-                  Reusable as theory/background for thesis on VR / immersive
-                  learning; shows research-writing skill to employers.
+                  Provides theoretical basis for thesis on VR / immersive
+                  learning.
                 </span>
               </div>
 
@@ -197,41 +204,31 @@ Planned Master Thesis Material
               <div className="grid grid-cols-1 md:grid-cols-4 gap-2 px-4 py-3 text-sm text-[#2b2b2b] dark:text-[#e6e2d3] border-t border-[#e1dccf]/60 dark:border-[#2a2a2a]">
                 <span className="font-medium">Peer-review notes</span>
                 <span>
-                  1 Nov 2025 – saved to show how peer/teacher feedback improved
+                  1 Nov 2025 – evidence of how peer/teacher feedback improved
                   structure, APA 7, and focus.
                 </span>
                 <span>
-                  Supports outcome on collaborative academic work; portfolio as
-                  “epicenter of efficient feedback” (Marinho et al., 2021).
+                  Illustrates collaboration and peer-feedback integration.
                 </span>
-                <span>
-                  Shows teamwork &amp; communication → relevant for EdTech /
-                  learning-tech teams.
-                </span>
+                <span>Documents reflective revision practices.</span>
               </div>
 
               {/* row 3 */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-2 px-4 py-3 text-sm text-[#2b2b2b] dark:text-[#e6e2d3] border-t border-[#e1dccf]/60 dark:border-[#2a2a2a]">
-                <span className="font-medium">React / Vite portfolio</span>
+                <span className="font-medium">Digital Portfolio (React/Vite)</span>
                 <span>
-                  2 Nov 2025 – saved to show technical profile (frontend + UI)
-                  integrated with academic content.
+                  2 Nov 2025 – integration of technical profile (frontend/UI)
+                  with academic content.
                 </span>
                 <span>
-                  Connects “applied IT” with “learning” → demonstrates ability
-                  to design digital learning environments.
+                  Connects applied IT with learning-design theory; demonstrates
+                  ability to design digital learning environments.
                 </span>
                 <span>
-                  Can be shown to employers; can later host thesis artefacts
-                  (prototype → study → results).
+                  Will include thesis artefacts (prototype → study → results).
                 </span>
               </div>
             </div>
-
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              More entries will be added during the programme (seminar slides,
-              design prototypes, thesis proposal).
-            </p>
           </section>
 
           {/* 5. references */}
@@ -257,14 +254,15 @@ Planned Master Thesis Material
               className="px-5 py-2 rounded-full border border-[#827C63] text-[#827C63] hover:bg-[#F0EDE2] dark:hover:bg-[#1a1a1a] text-sm font-medium"
             >
               ← About me
-                      </Link>
-                      
-  <Link
-    to="/portfolio-presentation"
-    className="px-5 py-2 rounded-full bg-white text-[#827C63] border border-[#827C63]/40 hover:bg-[#f6f4ee] dark:bg-[#141414] dark:text-[#f1ecdb] text-sm font-medium"
-  >
-    Presentation 
-  </Link>
+            </Link>
+
+            <Link
+              to="/portfolio-presentation"
+              className="px-5 py-2 rounded-full bg-white text-[#827C63] border border-[#827C63]/40 hover:bg-[#f6f4ee] dark:bg-[#141414] dark:text-[#f1ecdb] text-sm font-medium"
+            >
+              Presentation
+            </Link>
+
             <Link
               to="/vr-design"
               className="px-5 py-2 rounded-full bg-[#827C63] text-white text-sm font-medium hover:opacity-90"
@@ -278,7 +276,11 @@ Planned Master Thesis Material
       {/* modal */}
       {selectedItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
-          <div className="bg-white dark:bg-[#101010] max-w-4xl w-full max-h-[85vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white dark:bg-[#101010] max-w-4xl w-full max-h-[85vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+          >
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <div>
                 <h3 className="text-lg font-semibold text-[#4a473b] dark:text-[#f1ecdb]">
@@ -293,6 +295,7 @@ Planned Master Thesis Material
               <button
                 onClick={() => setSelectedItem(null)}
                 className="text-sm text-gray-500 hover:text-gray-800 dark:hover:text-white"
+                aria-label="Close modal"
               >
                 ✕
               </button>
